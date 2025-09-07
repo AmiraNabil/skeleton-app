@@ -1,0 +1,76 @@
+<div class="container my-4">
+  <div class="card mb-3">
+    <div class="card-header fw-bold">Users</div>
+    <div
+      *ngIf="users && users.length; else usersSkeleton"
+      class="list-group list-group-flush"
+    >
+      <div
+        *ngFor="let user of users"
+        class="list-group-item d-flex justify-content-between"
+      >
+        <div class="fw-semibold">{{ user.username }}</div>
+        <small class="text-muted">{{ user.email }}</small>
+      </div>
+    </div>
+
+    <!---------------------------- Skeleton ---------------------------->
+    <ng-template #usersSkeleton>
+      <div class="p-3">
+        <ngx-skeleton-loader [count]="10"> </ngx-skeleton-loader>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="card">
+    <div class="card-header fw-bold">Products</div>
+
+    <div
+      *ngIf="products && products.length; else productsSkeleton"
+      class="list-group list-group-flush"
+    >
+      <div
+        *ngFor="let product of products"
+        class="list-group-item d-flex align-items-center gap-3"
+      >
+        <img
+          [src]="product.image"
+          alt=""
+          width="48"
+          height="48"
+          class="rounded border"
+        />
+        <div class="flex-grow-1">
+          <div class="fw-semibold text-truncate">{{ product.title }}</div>
+          <small class="text-muted">${{ product.price }}</small>
+        </div>
+      </div>
+    </div>
+
+    <!---------------------------- Skeleton ---------------------------->
+
+    <ng-template #productsSkeleton>
+      <div class="p-3">
+        <div
+          *ngFor="let _ of [1, 2, 3, 4, 5, 6]"
+          class="d-flex gap-3 align-items-center mb-3"
+        >
+          <ngx-skeleton-loader
+            appearance="square"
+            [theme]="{ width: '48px', height: '48px' }"
+          ></ngx-skeleton-loader>
+          <div class="flex-grow-1 w-100">
+            <ngx-skeleton-loader
+              [theme]="{
+                width: '80%'
+              }"
+            ></ngx-skeleton-loader>
+            <ngx-skeleton-loader
+              [theme]="{ width: '40%' }"
+            ></ngx-skeleton-loader>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>
